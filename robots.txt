@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bestktnet-art.github.io/korea-domestic-agent/sitemap.xml
