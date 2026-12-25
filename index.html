@@ -206,6 +206,47 @@
   footer.site .legal p{margin:0 0 8px}
   footer.site .legal strong{color:#DCE6F0}
 
+  /* direct checkout (PayPal / card) + PayApp link request */
+  .pay{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+  .pay-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .pay-title{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-2)}
+  html[lang="ko"] .pay-title{letter-spacing:.03em}
+  .pay-amt{font-family:var(--serif);font-size:25px;font-weight:700;color:var(--navy);line-height:1.1;white-space:nowrap}
+  html[lang="ko"] .pay-amt{font-family:var(--sans);font-weight:800}
+  .pay-fx{margin:2px 0 12px;font-size:12px;line-height:1.5;color:var(--muted-2)}
+  .pay-consent{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:11px 13px;font-size:12.8px;line-height:1.5;color:#2A3949;cursor:pointer}
+  .pay-consent input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--navy);cursor:pointer}
+  .pay-consent:has(input:checked){background:#F3F8F4;border-color:#BBD8C6}
+  .pay-consent:focus-within{outline:3px solid rgba(183,134,43,.45);outline-offset:2px}
+  .pay-locked{margin:10px 0 0;font-size:12.5px;color:#6B5523;background:var(--amber-bg);border:1px dashed var(--amber-line);border-radius:8px;padding:9px 12px;text-align:center}
+  .pay-locked[hidden]{display:none}
+  .pp-wrap{display:grid;gap:8px;margin-top:10px;min-height:0;z-index:0}
+  .pp-wrap.is-locked{opacity:.38;filter:grayscale(.5);pointer-events:none;user-select:none}
+  .pp-slot{min-height:0;z-index:0}
+  .pp-slot:empty{display:none}
+  .pay-cards{margin:9px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted-2)}
+  .pay-status{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:#2A3949;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+  .pay-status:empty{display:none}
+  .pay-status.err{color:var(--red);background:var(--red-bg);border-color:#E3B4AE}
+  .pay-done{margin-top:12px;border:1.5px solid var(--green);background:var(--green-bg);border-radius:10px;padding:16px 16px 14px}
+  .pay-done[hidden]{display:none}
+  .pay-done h4{margin:0 0 6px;font-size:16.5px;line-height:1.35;color:#134A31}
+  .pay-done .done-sub{margin:0 0 12px;font-size:13px;line-height:1.55;color:#245C41}
+  .pay-done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 13px;font-size:13px;line-height:1.45}
+  .pay-done dt{color:#3C6B53;font-weight:700;white-space:nowrap}
+  .pay-done dd{margin:0;color:#123B28;word-break:break-word}
+  .pay-done .btn{font-size:13.5px;padding:10px 15px;margin:0 8px 8px 0;border-width:1.5px}
+  .pay-done .btn.solid{background:var(--green);border-color:var(--green);color:#fff}
+  .pay-done .btn.solid:hover{background:#17573A}
+  .pay-done .note{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:#2F5E47}
+  .pay-alt{margin-top:13px;padding-top:12px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .pay-alt-label{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--muted-2)}
+  .pay-alt .btn{padding:9px 15px;font-size:13px;border-width:1.2px;border-color:var(--line);color:var(--navy);background:#fff;font-weight:700}
+  .pay-alt .btn:hover{background:var(--soft)}
+  .pay-alt-note{flex-basis:100%;margin:0;font-size:11.5px;line-height:1.5;color:var(--muted-2)}
+  .pay-email{width:100%;justify-content:center;margin-top:12px;border-color:var(--line);font-size:14.5px;padding:12px 18px}
+  .pay-email:hover{background:#fff}
+
   @media (max-width: 980px){
     nav.main{display:none}
     .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:54px;padding-bottom:54px}
@@ -388,7 +429,31 @@
             <li data-ko="시나리오 민감도 분석 (기준 변동 시 결론 변화)">Sensitivity analysis: what changes the answer</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn primary" href="mailto:bytebean.contact@gmail.com?subject=Diagnostic%20report%20request%20-%20Art.%2020-5&body=Company%20legal%20name%3A%0AWebsite%3A%0AFiscal%20year%20and%20worldwide%20revenue%20range%3A%0AKorean%20MAU%20range%20(Oct-Dec%202026)%3A%0AKorean%20subsidiary%20or%20office%3F%20Y%2FN%3A" data-ko="진단 리포트 요청하기">Request the diagnostic report</a>
+          <div class="pay" id="pay-diagnostic" data-tier="diagnostic">
+            <div class="pay-head">
+              <p class="pay-title" data-ko="바로 결제 · PayPal / 카드 (USD)">Pay now · PayPal / card (USD)</p>
+              <p class="pay-amt">US$369</p>
+            </div>
+            <p class="pay-fx" data-ko="기준가 ₩490,000 (부가세 별도) · 2026-12-25 서울 환율 ₩1,335/US$1 (매매기준율 ₩1,334.00)로 환산 후 올림 · 카드·PayPal 수수료 포함 · 부가세 별도">Reference ₩490,000 (VAT excl.) · converted at ₩1,335 per US$1 (Seoul, 25 Dec 2026; base rate ₩1,334.00) and rounded up · card/PayPal fees included · VAT excl.</p>
+            <label class="pay-consent" for="consent-diagnostic">
+              <input type="checkbox" id="consent-diagnostic" class="pay-consent-cb" data-tier="diagnostic">
+              <span data-ko="본 서비스는 정보 제공용 사전 진단·준비 자료이며 법률 자문·법률 대리·실제 국내대리인 전화 응대가 아님을 확인했습니다.">I confirm that this service is an informational pre-assessment and preparation kit — not legal advice, legal representation, or an actual domestic-agent phone desk service.</span>
+            </label>
+            <p class="pay-locked" id="locked-diagnostic" data-ko="위 확인에 체크하시면 PayPal · 카드 결제 버튼이 활성화됩니다.">Tick the confirmation above to enable the PayPal and card buttons.</p>
+            <div class="pp-wrap is-locked" id="ppwrap-diagnostic" aria-disabled="true">
+              <div class="pp-slot" id="pp-paypal-diagnostic"></div>
+              <div class="pp-slot" id="pp-card-diagnostic"></div>
+            </div>
+            <p class="pay-cards" data-ko="카드 결제: PayPal이 국가별로 표시하는 ‘신용·체크카드’ 버튼 또는 PayPal 결제창 안의 카드 결제를 이용하세요.">Card payments: use the “Debit or Credit Card” button (shown where PayPal offers it for your country) or choose card checkout inside the PayPal window.</p>
+            <p class="pay-status" id="status-diagnostic" role="status" aria-live="polite"></p>
+            <div class="pay-done" id="done-diagnostic" hidden></div>
+            <div class="pay-alt">
+              <span class="pay-alt-label" data-ko="국내 결제 · KRW">Domestic · KRW</span>
+              <a class="btn" href="mailto:bytebean.contact@gmail.com?subject=PayApp%20%EA%B2%B0%EC%A0%9C%20%EB%A7%81%ED%81%AC%20%EC%9A%94%EC%B2%AD%20%E2%80%94%20%EC%A7%84%EB%8B%A8%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20%28%E2%82%A9490%2C000%29&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20PayApp%20%EA%B2%B0%EC%A0%9C%20%EB%A7%81%ED%81%AC%EB%A5%BC%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A%EC%83%81%ED%92%88%3A%20%EA%B5%AD%EB%82%B4%EB%8C%80%EB%A6%AC%EC%9D%B8%20%EB%8C%80%EC%83%81%20%EC%97%AC%EB%B6%80%20%EC%82%AC%EC%A0%84%20%EC%A7%84%EB%8B%A8%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20%28Diagnostic%20Report%29%0A%EA%B8%88%EC%95%A1%3A%20%E2%82%A9490%2C000%20%28%EB%B6%80%EA%B0%80%EC%84%B8%20%EB%B3%84%EB%8F%84%29%0A%ED%9A%8C%EC%82%AC%EB%AA%85%28%EB%B2%95%EC%9D%B8%EB%AA%85%29%3A%0A%EC%9B%B9%EC%82%AC%EC%9D%B4%ED%8A%B8%3A%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%EB%AA%85%3A%0A%ED%9C%B4%EB%8C%80%ED%8F%B0%20%EB%B2%88%ED%98%B8%28PayApp%20%EA%B2%B0%EC%A0%9C%20%EC%9A%94%EC%B2%AD%EC%97%90%20%EC%82%AC%EC%9A%A9%29%3A" data-ko="PayApp 결제 링크 받기 (₩490,000 · 부가세 별도)">Request a PayApp payment link (₩490,000 · VAT excl.)</a>
+              <p class="pay-alt-note" data-ko="PayApp 결제는 이메일로 전용 결제 링크를 보내드립니다 (영업일 2일 이내 회신).">PayApp (KRW) is sent as a payment link by e-mail (reply within 2 business days).</p>
+            </div>
+          </div>
+          <a class="btn ghost pay-email" href="mailto:bytebean.contact@gmail.com?subject=Diagnostic%20report%20request%20-%20Art.%2020-5&amp;body=Company%20legal%20name%3A%0AWebsite%3A%0AFiscal%20year%20and%20worldwide%20revenue%20range%3A%0AKorean%20MAU%20range%20(Oct-Dec%202026)%3A%0AKorean%20subsidiary%20or%20office%3F%20Y%2FN%3A" data-ko="이메일로 먼저 문의하기">Or enquire by e-mail first</a>
           <p class="fine" data-ko="이메일 회신 2영업일 이내 · <a href='sample-domestic-agent-diagnostic-en.pdf' target='_blank' rel='noopener' style='color:var(--gold-2);font-weight:700'>무료 샘플 리포트 보기 (PDF 8쪽 · 가상 회사) ↗</a>">Reply within 2 business days · <a href="sample-domestic-agent-diagnostic-en.pdf" target="_blank" rel="noopener" style="color:var(--gold-2);font-weight:700">View the free sample report (PDF, 8 pages · fictional company) ↗</a></p>
         </article>
 
@@ -410,7 +475,31 @@
             <li data-ko="초안에 대한 서면 Q&amp;A 1회 (이메일)">One round of written Q&amp;A on the drafts (by e-mail)</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn primary" href="mailto:bytebean.contact@gmail.com?subject=Designation%20%26%20disclosure%20pack%20enquiry&body=Company%20legal%20name%3A%0AWebsite%3A%0AWorldwide%20revenue%20(FY2026)%3A%0AKorean%20MAU%20(Oct-Dec%202026)%3A%0AKorean%20corporation%20you%20own%20or%20control%3F%20(name)%3A%0APreferred%20agent%20(if%20any)%3A" data-ko="패키지 문의하기">Enquire about the pack</a>
+          <div class="pay" id="pay-kit" data-tier="kit">
+            <div class="pay-head">
+              <p class="pay-title" data-ko="바로 결제 · PayPal / 카드 (USD)">Pay now · PayPal / card (USD)</p>
+              <p class="pay-amt">US$1,119</p>
+            </div>
+            <p class="pay-fx" data-ko="기준가 ₩1,490,000 (부가세 별도) · 2026-12-25 서울 환율 ₩1,335/US$1 (매매기준율 ₩1,334.00)로 환산 후 올림 · 카드·PayPal 수수료 포함 · 부가세 별도">Reference ₩1,490,000 (VAT excl.) · converted at ₩1,335 per US$1 (Seoul, 25 Dec 2026; base rate ₩1,334.00) and rounded up · card/PayPal fees included · VAT excl.</p>
+            <label class="pay-consent" for="consent-kit">
+              <input type="checkbox" id="consent-kit" class="pay-consent-cb" data-tier="kit">
+              <span data-ko="본 서비스는 정보 제공용 사전 진단·준비 자료이며 법률 자문·법률 대리·실제 국내대리인 전화 응대가 아님을 확인했습니다.">I confirm that this service is an informational pre-assessment and preparation kit — not legal advice, legal representation, or an actual domestic-agent phone desk service.</span>
+            </label>
+            <p class="pay-locked" id="locked-kit" data-ko="위 확인에 체크하시면 PayPal · 카드 결제 버튼이 활성화됩니다.">Tick the confirmation above to enable the PayPal and card buttons.</p>
+            <div class="pp-wrap is-locked" id="ppwrap-kit" aria-disabled="true">
+              <div class="pp-slot" id="pp-paypal-kit"></div>
+              <div class="pp-slot" id="pp-card-kit"></div>
+            </div>
+            <p class="pay-cards" data-ko="카드 결제: PayPal이 국가별로 표시하는 ‘신용·체크카드’ 버튼 또는 PayPal 결제창 안의 카드 결제를 이용하세요.">Card payments: use the “Debit or Credit Card” button (shown where PayPal offers it for your country) or choose card checkout inside the PayPal window.</p>
+            <p class="pay-status" id="status-kit" role="status" aria-live="polite"></p>
+            <div class="pay-done" id="done-kit" hidden></div>
+            <div class="pay-alt">
+              <span class="pay-alt-label" data-ko="국내 결제 · KRW">Domestic · KRW</span>
+              <a class="btn" href="mailto:bytebean.contact@gmail.com?subject=PayApp%20%EA%B2%B0%EC%A0%9C%20%EB%A7%81%ED%81%AC%20%EC%9A%94%EC%B2%AD%20%E2%80%94%20%EC%A7%80%EC%A0%95%C2%B7%EA%B3%B5%EC%8B%9C%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%28%E2%82%A91%2C490%2C000%29&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20PayApp%20%EA%B2%B0%EC%A0%9C%20%EB%A7%81%ED%81%AC%EB%A5%BC%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A%EC%83%81%ED%92%88%3A%20%EA%B5%AD%EB%82%B4%EB%8C%80%EB%A6%AC%EC%9D%B8%20%EC%A7%80%EC%A0%95%C2%B7%EA%B3%B5%EC%8B%9C%20%EC%A4%80%EB%B9%84%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%28Designation%20%26%20Disclosure%20Pack%29%0A%EA%B8%88%EC%95%A1%3A%20%E2%82%A91%2C490%2C000%20%28%EB%B6%80%EA%B0%80%EC%84%B8%20%EB%B3%84%EB%8F%84%29%0A%ED%9A%8C%EC%82%AC%EB%AA%85%28%EB%B2%95%EC%9D%B8%EB%AA%85%29%3A%0A%EC%9B%B9%EC%82%AC%EC%9D%B4%ED%8A%B8%3A%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%EB%AA%85%3A%0A%ED%9C%B4%EB%8C%80%ED%8F%B0%20%EB%B2%88%ED%98%B8%28PayApp%20%EA%B2%B0%EC%A0%9C%20%EC%9A%94%EC%B2%AD%EC%97%90%20%EC%82%AC%EC%9A%A9%29%3A" data-ko="PayApp 결제 링크 받기 (₩1,490,000 · 부가세 별도)">Request a PayApp payment link (₩1,490,000 · VAT excl.)</a>
+              <p class="pay-alt-note" data-ko="PayApp 결제는 이메일로 전용 결제 링크를 보내드립니다 (영업일 2일 이내 회신).">PayApp (KRW) is sent as a payment link by e-mail (reply within 2 business days).</p>
+            </div>
+          </div>
+          <a class="btn ghost pay-email" href="mailto:bytebean.contact@gmail.com?subject=Designation%20%26%20disclosure%20pack%20enquiry&amp;body=Company%20legal%20name%3A%0AWebsite%3A%0AWorldwide%20revenue%20(FY2026)%3A%0AKorean%20MAU%20(Oct-Dec%202026)%3A%0AKorean%20corporation%20you%20own%20or%20control%3F%20(name)%3A%0APreferred%20agent%20(if%20any)%3A" data-ko="이메일로 먼저 문의하기">Or enquire by e-mail first</a>
           <p class="fine" data-ko="이메일 회신 2영업일 이내 · 계약 전 샘플 문서 확인 가능">Reply within 2 business days · sample document preview on request</p>
         </article>
       </div>
@@ -656,6 +745,321 @@
     lang = 'ko';
   }
   apply();
+})();
+</script>
+<script>
+/* Direct checkout — PayPal Orders v2 (USD, client-side capture) behind a consent gate,
+   plus an honest PayApp (KRW) payment-link request by e-mail.
+   The PayPal client-id is the live one already serving bestktnet-art/saju-pg
+   (read-only reference; saju-pg itself was not modified). No server, no fixed cost. */
+(function(){
+  'use strict';
+  var PAYPAL_CLIENT_ID = 'BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E';
+  var CONTACT = 'bytebean.contact@gmail.com';
+  var TIERS = {
+    diagnostic: {
+      usd: '369.00', usdLabel: 'US$369', krwLabel: '₩490,000',
+      descEn: 'Korea E-Commerce Act Art. 20-5 Domestic Agent - Eligibility Pre-Assessment Report'
+    },
+    kit: {
+      usd: '1119.00', usdLabel: 'US$1,119', krwLabel: '₩1,490,000',
+      descEn: 'Korea E-Commerce Act Art. 20-5 Domestic Agent - Designation & Disclosure Pack'
+    }
+  };
+
+  function lang(){ return document.documentElement.lang === 'ko' ? 'ko' : 'en'; }
+  function t(en, ko){ return lang() === 'ko' ? ko : en; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  var MSG = {
+    loading: function(){ return t('Loading PayPal checkout…', 'PayPal 결제 버튼을 불러오는 중…'); },
+    ready: function(cf){ return t('PayPal / card checkout is ready — ' + cf.usdLabel + ' (fixed USD, VAT excl.).', 'PayPal / 카드 결제가 준비되었습니다 — ' + cf.usdLabel + ' (고정 USD, 부가세 별도).'); },
+    gate: function(){ return t('Please tick the confirmation box first.', '먼저 위 확인에 체크해 주세요.'); },
+    opening: function(){ return t('Opening PayPal checkout…', 'PayPal 결제창을 여는 중입니다…'); },
+    confirming: function(){ return t('Confirming your payment with PayPal…', 'PayPal에서 결제를 확인하는 중입니다…'); },
+    canceled: function(){ return t('PayPal checkout was cancelled. No payment was taken — you can try again.', 'PayPal 결제를 취소했습니다. 결제 금액은 청구되지 않았습니다 — 다시 시도하실 수 있습니다.'); },
+    mismatch: function(cf){ return t('The captured amount did not match ' + cf.usdLabel + ' USD. No order was recorded — please e-mail ' + CONTACT + '.', '승인 금액이 ' + cf.usdLabel + ' USD와 일치하지 않습니다. 주문이 기록되지 않았습니다 — ' + CONTACT + '으로 알려 주세요.'); },
+    incomplete: function(cf, st){ return t('PayPal did not complete the payment (status: ' + st + '). No order was recorded.', 'PayPal 결제가 완료되지 않았습니다 (상태: ' + st + '). 주문이 기록되지 않았습니다.'); },
+    failed: function(cf, err){ return t('PayPal payment could not be completed: ' + err, 'PayPal 결제를 완료하지 못했습니다: ' + err); },
+    sdkfail: function(cf, err){ return t('The PayPal checkout could not be loaded: ' + err + ' Please e-mail ' + CONTACT + ' and we will send a payment link.', 'PayPal 결제 버튼을 불러오지 못했습니다: ' + err + ' ' + CONTACT + '으로 알려 주시면 결제 링크를 보내드리겠습니다.'); }
+  };
+
+  var sdkPromise = null;
+  var rendered = {};       /* tier -> buttons already rendered */
+  var busy = {};           /* tier -> payment in progress */
+  var statusState = {};    /* tier -> { key, err, arg } */
+  var paid = {};           /* tier -> confirmed order details */
+
+  function paintStatus(tier){
+    var node = document.getElementById('status-' + tier);
+    if (!node) return;
+    var st = statusState[tier];
+    if (!st || !st.key || !MSG[st.key]) {
+      node.textContent = '';
+      node.className = 'pay-status';
+      return;
+    }
+    node.textContent = MSG[st.key](TIERS[tier], st.arg);
+    node.className = 'pay-status' + (st.err ? ' err' : '');
+  }
+  function setStatus(tier, key, err, arg){
+    statusState[tier] = key ? { key: key, err: !!err, arg: arg } : null;
+    paintStatus(tier);
+  }
+
+  function loadPayPal(){
+    if (window.paypal && typeof window.paypal.Buttons === 'function') return Promise.resolve(window.paypal);
+    if (sdkPromise) return sdkPromise;
+    var locale = (lang() === 'ko') ? 'ko_KR' : 'en_US';
+    sdkPromise = new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.id = 'paypal-sdk-script';
+      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(PAYPAL_CLIENT_ID) +
+              '&currency=USD&intent=capture&components=buttons&locale=' + locale;
+      s.async = true;
+      s.onload = function(){
+        if (window.paypal && typeof window.paypal.Buttons === 'function') { resolve(window.paypal); }
+        else { sdkPromise = null; reject(new Error('paypal.Buttons unavailable')); }
+      };
+      s.onerror = function(){
+        sdkPromise = null;
+        try { s.parentNode.removeChild(s); } catch (e) {}
+        reject(new Error('SDK script failed to load'));
+      };
+      document.body.appendChild(s);
+    });
+    return sdkPromise;
+  }
+
+  function guard(tier){
+    var cb = document.getElementById('consent-' + tier);
+    if (!cb || !cb.checked) return MSG.gate();
+    if (busy[tier]) return t('Your payment is already being processed — please wait a moment.', '결제가 진행 중입니다 — 잠시만 기다려 주세요.');
+    if (paid[tier]) return t('This order has already been paid.', '이미 결제가 완료된 주문입니다.');
+    return '';
+  }
+
+  function buttonConfig(tier, funding){
+    return {
+      style: { layout: 'vertical', shape: 'rect', height: 44, label: 'paypal' },
+      fundingSource: funding,
+      onClick: function(data, actions){
+        var g = guard(tier);
+        if (g) { setStatus(tier, 'gate', true); return actions.reject(); }
+        return actions.resolve();
+      },
+      createOrder: function(data, actions){
+        var g = guard(tier);
+        if (g) { setStatus(tier, 'gate', true); return Promise.reject(new Error(g)); }
+        busy[tier] = true;
+        setStatus(tier, 'opening');
+        var cf = TIERS[tier];
+        var req = actions.order.create({
+          intent: 'CAPTURE',
+          purchase_units: [{
+            description: cf.descEn,
+            custom_id: 'domestic-agent-' + tier,
+            amount: { currency_code: 'USD', value: cf.usd }
+          }],
+          application_context: { brand_name: 'Bytebean', shipping_preference: 'NO_SHIPPING', user_action: 'PAY_NOW' }
+        });
+        return Promise.resolve(req).catch(function(err){
+          busy[tier] = false;
+          setStatus(tier, 'failed', true, (err && err.message) ? err.message : 'unknown error');
+          throw err;
+        });
+      },
+      onApprove: function(data, actions){
+        setStatus(tier, 'confirming');
+        return actions.order.capture().then(function(details){
+          handleCaptured(tier, data, details);
+        }, function(err){
+          busy[tier] = false;
+          setStatus(tier, 'failed', true, (err && err.message) ? err.message : 'unknown error');
+        });
+      },
+      onCancel: function(){
+        busy[tier] = false;
+        setStatus(tier, 'canceled');
+      },
+      onError: function(err){
+        busy[tier] = false;
+        setStatus(tier, 'failed', true, (err && err.message) ? err.message : (typeof err === 'string' ? err : 'unknown error'));
+      }
+    };
+  }
+
+  function renderOne(paypal, tier, funding, slot){
+    return new Promise(function(resolve, reject){
+      try {
+        var buttons = paypal.Buttons(buttonConfig(tier, funding));
+        var r = buttons.render(slot);
+        if (r && typeof r.then === 'function') r.then(resolve, reject); else resolve();
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function ensureButtons(tier){
+    if (rendered[tier]) { if (!paid[tier] && busy[tier] !== true) setStatus(tier, 'ready'); return; }
+    rendered[tier] = true;
+    setStatus(tier, 'loading');
+    loadPayPal().then(function(paypal){
+      var paypalSlot = document.getElementById('pp-paypal-' + tier);
+      var cardSlot = document.getElementById('pp-card-' + tier);
+      var paypalFunding = (paypal.FUNDING && paypal.FUNDING.PAYPAL) ? paypal.FUNDING.PAYPAL : 'paypal';
+      var paypalJob = renderOne(paypal, tier, paypalFunding, paypalSlot);
+      var cardJob;
+      if (paypal.FUNDING && paypal.FUNDING.CARD && cardSlot) {
+        /* No isFundingEligible() in this SDK build: render the card button and hide it if PayPal refuses. */
+        cardJob = renderOne(paypal, tier, paypal.FUNDING.CARD, cardSlot).catch(function(){
+          if (cardSlot) cardSlot.style.display = 'none';
+        });
+      } else {
+        if (cardSlot) cardSlot.style.display = 'none';
+        cardJob = Promise.resolve();
+      }
+      return Promise.all([paypalJob, cardJob]).then(function(){
+        if (!paid[tier]) setStatus(tier, 'ready');
+      }, function(err){
+        rendered[tier] = false;
+        setStatus(tier, 'sdkfail', true, (err && err.message) ? err.message : 'unknown error');
+      });
+    }).catch(function(err){
+      rendered[tier] = false;
+      setStatus(tier, 'sdkfail', true, (err && err.message) ? err.message : 'unknown error');
+    });
+  }
+
+  function handleCaptured(tier, data, details){
+    busy[tier] = false;
+    var cf = TIERS[tier];
+    var status = (details && details.status) ? String(details.status).toUpperCase() : '';
+    if (status !== 'COMPLETED') {
+      setStatus(tier, 'incomplete', true, status || 'UNKNOWN');
+      return;
+    }
+    var capture = null, amount = null;
+    try {
+      var unit = details.purchase_units && details.purchase_units[0];
+      capture = unit && unit.payments && unit.payments.captures && unit.payments.captures[0];
+      amount = capture && capture.amount;
+    } catch (e) {}
+    if (!amount || String(amount.currency_code) !== 'USD' || Number(amount.value) !== Number(cf.usd)) {
+      setStatus(tier, 'mismatch', true);
+      return;
+    }
+    var paypalOrderId = (details && details.id) ? String(details.id) : String((data && data.orderID) || '');
+    var orderId = (capture && capture.id) ? String(capture.id) : paypalOrderId;
+    var payer = (details && details.payer) ? details.payer : {};
+    var email = payer.email_address ? String(payer.email_address) : '';
+    var payerName = '';
+    try { if (payer.name) payerName = [payer.name.given_name, payer.name.surname].filter(Boolean).join(' '); } catch (e) {}
+    paid[tier] = {
+      paypalOrderId: paypalOrderId, orderId: orderId, amount: cf.usd, usdLabel: cf.usdLabel,
+      krwLabel: cf.krwLabel, email: email, payerName: payerName
+    };
+    var cb = document.getElementById('consent-' + tier);
+    if (cb) cb.disabled = true;
+    var wrap = document.getElementById('ppwrap-' + tier);
+    if (wrap) { wrap.classList.remove('is-locked'); wrap.style.display = 'none'; }
+    var locked = document.getElementById('locked-' + tier);
+    if (locked) locked.hidden = true;
+    var cards = document.querySelector('#pay-' + tier + ' .pay-cards');
+    if (cards) cards.hidden = true;
+    setStatus(tier, null);
+    renderDone(tier);
+  }
+
+  function mailtoFor(tier){
+    var cf = TIERS[tier], o = paid[tier];
+    var serviceEn = (tier === 'kit') ? 'Domestic Agent Designation & Disclosure Pack' : 'Eligibility Pre-Assessment Report';
+    var subject = 'PayPal order ' + o.paypalOrderId + ' — Domestic Agent ' + ((tier === 'kit') ? 'Designation & Disclosure Pack' : 'Diagnostic Report');
+    var lines = [
+      'Hello Bytebean,',
+      '',
+      'I have paid via PayPal. Please confirm my order and send the intake checklist.',
+      '',
+      'PayPal order ID: ' + o.paypalOrderId,
+      'Receipt / capture ID: ' + o.orderId,
+      'Service: ' + serviceEn,
+      'Amount paid: ' + o.usdLabel + ' USD (' + cf.krwLabel + ' reference, VAT excluded)',
+      'Buyer e-mail: ' + (o.email || '(see PayPal receipt)'),
+      'Payer name: ' + (o.payerName || ''),
+      '',
+      'Company legal name:',
+      'Website:',
+      'Korean subsidiary or office? Y/N:',
+      ''
+    ];
+    return 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function renderDone(tier){
+    var o = paid[tier];
+    var node = document.getElementById('done-' + tier);
+    if (!o || !node) return;
+    var cf = TIERS[tier];
+    var title = t('Payment received — order confirmed', '결제 완료 — 주문이 접수되었습니다');
+    var sub = t('We start on receipt. Send the order number below to bytebean.contact@gmail.com now so we can match your payment and send the intake checklist (reply within 2 business days).',
+                '결제 확인 즉시 착수합니다. 아래 주문번호를 지금 bytebean.contact@gmail.com으로 보내주시면 결제를 대조해 접수 확인과 준비 체크리스트를 보내드립니다 (영업일 2일 이내 회신).');
+    var rows = [
+      [t('PayPal order ID', 'PayPal 주문번호'), o.paypalOrderId],
+      [t('Receipt / capture ID', '영수증·승인번호'), o.orderId],
+      [t('Amount paid', '결제 금액'), o.usdLabel + ' USD' + t(' (reference ', ' (기준가 ') + cf.krwLabel + t(', VAT excl.)', ', 부가세 별도)')],
+      [t('Buyer e-mail', '구매자 이메일'), o.email || t('See your PayPal receipt', 'PayPal 영수증 참고')],
+      [t('Service', '상품'), t((tier === 'kit') ? 'Domestic Agent Designation & Disclosure Pack' : 'Eligibility Pre-Assessment Report', (tier === 'kit') ? '국내대리인 지정·공시 준비 패키지' : '대상 여부 사전 진단 리포트')]
+    ];
+    var html = '<h4>' + esc(title) + '</h4>' +
+      '<p class="done-sub">' + esc(sub) + '</p>' +
+      '<dl>' + rows.map(function(r){ return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+      '<a class="btn primary solid done-mail" href="' + esc(mailtoFor(tier)) + '">' + esc(t('Send order number by e-mail', '이메일로 주문번호 보내기')) + '</a>' +
+      '<button type="button" class="btn ghost done-copy" data-tier="' + tier + '">' + esc(t('Copy order number', '주문번호 복사')) + '</button>' +
+      '<p class="note">' + esc(t('Payments are processed by PayPal; we never see your card details. Keep the PayPal receipt for your records.', '결제는 PayPal이 처리하며 저희는 카드 정보를 보지 못합니다. PayPal 영수증은 보관해 주세요.')) + '</p>';
+    node.innerHTML = html;
+    node.hidden = false;
+    var copyBtn = node.querySelector('.done-copy');
+    if (copyBtn) copyBtn.addEventListener('click', function(){
+      var txt = o.orderId;
+      function done(){ copyBtn.textContent = t('Copied ✓', '복사됨 ✓'); setTimeout(function(){ copyBtn.textContent = t('Copy order number', '주문번호 복사'); }, 1800); }
+      function fail(){ copyBtn.textContent = t('Select the ID above to copy', '위 주문번호를 직접 선택해 복사해 주세요'); }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fail);
+        else fail();
+      } catch (e) { fail(); }
+    });
+  }
+
+  function refreshDynamic(){
+    Object.keys(TIERS).forEach(function(tier){
+      paintStatus(tier);
+      if (paid[tier]) renderDone(tier);
+    });
+  }
+
+  var cbs = document.querySelectorAll('.pay-consent-cb');
+  Array.prototype.forEach.call(cbs, function(cb){
+    cb.addEventListener('change', function(){
+      var tier = cb.getAttribute('data-tier');
+      var wrap = document.getElementById('ppwrap-' + tier);
+      var locked = document.getElementById('locked-' + tier);
+      if (!cb.checked) {
+        if (wrap) { wrap.classList.add('is-locked'); wrap.setAttribute('aria-disabled', 'true'); }
+        if (locked) locked.hidden = false;
+        if (!paid[tier]) setStatus(tier, null);
+        return;
+      }
+      if (wrap) { wrap.classList.remove('is-locked'); wrap.setAttribute('aria-disabled', 'false'); }
+      if (locked) locked.hidden = true;
+      ensureButtons(tier);
+    });
+  });
+
+  var langBtn = document.getElementById('langBtn');
+  if (langBtn) langBtn.addEventListener('click', function(){ refreshDynamic(); });
 })();
 </script>
 </body>
